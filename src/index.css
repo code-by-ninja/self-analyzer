@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --aether-accent: #8b7cff;
+  --aether-accent-2: #5dd6ed;
+  --aether-bg: #080910;
+  --aether-panel: rgba(20, 22, 34, .78);
+  --aether-line: rgba(255, 255, 255, .075);
+  --aether-text: #f4f5fb;
+  --aether-muted: #9296aa;
+}
+
+@layer base {
+  html { background: var(--aether-bg); color-scheme: dark; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #080910;
+  }
+  h1, h2, h3, h4 { font-family: 'Manrope', 'DM Sans', sans-serif; letter-spacing: -.035em; }
+  code, kbd, samp, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  button, input, textarea, select { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: rgba(139, 124, 255, .32); color: #fff; }
+}
+
+/* Aether's dark, cinematic canvas with Apple-like restraint. */
+.aether-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--aether-text);
+  background:
+    radial-gradient(ellipse at 78% -8%, rgba(91, 78, 190, .23), transparent 34%),
+    radial-gradient(ellipse at 4% 72%, rgba(32, 132, 164, .10), transparent 32%),
+    linear-gradient(145deg, #090a12 0%, #0c0e18 52%, #090a12 100%);
+}
+.aether-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .17;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Sidebar and floating glass navigation. */
+.aether-shell aside {
+  background: rgba(12, 14, 23, .86) !important;
+  border-color: rgba(255,255,255,.075) !important;
+  box-shadow: 16px 0 50px rgba(0,0,0,.18);
+  backdrop-filter: blur(28px) saturate(150%);
+}
+.aether-shell header {
+  background: rgba(10, 12, 20, .72) !important;
+  border-color: rgba(255,255,255,.07) !important;
+  backdrop-filter: blur(28px) saturate(165%);
+}
+.aether-shell main { animation: aether-enter .65s cubic-bezier(.2,.75,.25,1) both; }
+.aether-shell aside > div:first-child > div:first-child > div:first-child {
+  background: linear-gradient(145deg, #a89cff, #7562ed 58%, #4cbfd5) !important;
+  color: #fff !important;
+  border-radius: 13px !important;
+  box-shadow: 0 8px 28px rgba(126, 105, 255, .36) !important;
+}
+.aether-shell aside button {
+  border-radius: 11px;
+  transition: background .22s ease, color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+.aether-shell aside button:hover { transform: translateX(2px); }
+.aether-shell aside button[class*="bg-neutral-900"],
+.dark .aether-shell aside button[class*="dark:bg-white"] {
+  color: #fff !important;
+  background: linear-gradient(105deg, rgba(125, 105, 255, .95), rgba(88, 127, 225, .92)) !important;
+  box-shadow: 0 8px 24px rgba(93, 83, 220, .24), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+/* Apple-inspired surfaces: thin borders, calm depth, soft corners. */
+.aether-shell main .rounded-2xl.border,
+.aether-shell main .rounded-xl.border {
+  background: linear-gradient(145deg, rgba(24, 27, 42, .88), rgba(17, 19, 31, .88)) !important;
+  border-color: rgba(255,255,255,.075) !important;
+  box-shadow: 0 12px 38px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.035) !important;
+  backdrop-filter: blur(20px);
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), border-color .28s ease, box-shadow .28s ease;
+}
+.aether-shell main .rounded-2xl.border:hover,
+.aether-shell main .rounded-xl.border:hover {
+  border-color: rgba(153, 139, 255, .24) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.24), 0 0 28px rgba(112, 96, 240, .055) !important;
+}
+.aether-shell main .rounded-2xl { border-radius: 19px; }
+
+/* Hero / greeting panel. */
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(132, 118, 255, .42), transparent 34%),
+    radial-gradient(ellipse at 8% 100%, rgba(63, 192, 213, .17), transparent 40%),
+    linear-gradient(118deg, #17172b 0%, #25234a 54%, #292b58 100%) !important;
+  border-color: rgba(255,255,255,.13) !important;
+  color: #fff !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,.28), 0 0 48px rgba(107,91,234,.12) !important;
+}
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl h2,
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl p,
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl span { color: #fff !important; }
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl .border-t { border-color: rgba(255,255,255,.14) !important; }
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl button:first-child {
+  background: #f5f4ff !important; color: #28244c !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+.aether-shell main > div > div:first-child > .relative.overflow-hidden.rounded-2xl button:last-child {
+  background: rgba(255,255,255,.10) !important; color: #fff !important; border-color: rgba(255,255,255,.2) !important;
+}
+
+/* Typography, form controls and interaction feedback. */
+.aether-shell main h1, .aether-shell main h2, .aether-shell main h3 { color: #f4f5fb; }
+.aether-shell main p, .aether-shell main label { text-wrap: pretty; }
+.aether-shell button:not([aria-label]) { cursor: pointer; }
+.aether-shell main button { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.aether-shell main button:active { transform: scale(.975); }
+.aether-shell input, .aether-shell textarea, .aether-shell select {
+  border-radius: 11px;
+  background-color: rgba(8, 10, 18, .62);
+  border-color: rgba(255,255,255,.10);
+  color: #f4f5fb;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.aether-shell input::placeholder, .aether-shell textarea::placeholder { color: #74798e; }
+.aether-shell input:focus, .aether-shell textarea:focus, .aether-shell select:focus {
+  outline: none;
+  border-color: rgba(145, 130, 255, .7) !important;
+  box-shadow: 0 0 0 4px rgba(139, 124, 255, .13);
+  background-color: rgba(12, 14, 24, .92);
+}
+.dark .aether-shell main .text-neutral-500:not([class*='dark:text-']),
+.dark .aether-shell main .text-neutral-400:not([class*='dark:text-']) { color: #a5abc0; }
+
+/* Modals and overlays. */
+.aether-shell [role="dialog"] {
+  border-color: rgba(255,255,255,.10) !important;
+  background: rgba(18, 20, 32, .97) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.55) !important;
+  backdrop-filter: blur(28px);
+}
+
+/* Refined scrollbars and subtle entrance. */
+* { scrollbar-width: thin; scrollbar-color: rgba(145, 135, 205, .32) transparent; }
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: rgba(145, 135, 205, .28); border-radius: 20px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(145, 130, 255, .55); }
+@keyframes aether-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes aether-glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* Keep the existing light theme available as an intentional alternate. */
+html:not(.dark) { color-scheme: light; }
+html:not(.dark) body { background: #f5f6fb; }
+html:not(.dark) .aether-shell {
+  color: #1c2030;
+  background: radial-gradient(ellipse at 78% -8%, rgba(161,151,255,.18), transparent 34%), linear-gradient(145deg,#f7f8fc,#eef0f8);
+}
+html:not(.dark) .aether-shell aside { background: rgba(255,255,255,.88) !important; border-color: rgba(30,35,60,.08) !important; }
+html:not(.dark) .aether-shell header { background: rgba(250,251,255,.82) !important; border-color: rgba(30,35,60,.08) !important; }
+html:not(.dark) .aether-shell main .rounded-2xl.border,
+html:not(.dark) .aether-shell main .rounded-xl.border { background: rgba(255,255,255,.86) !important; border-color: rgba(38,44,75,.09) !important; box-shadow: 0 12px 36px rgba(39,45,85,.06) !important; }
+html:not(.dark) .aether-shell main h1, html:not(.dark) .aether-shell main h2, html:not(.dark) .aether-shell main h3 { color: #202438; }
+html:not(.dark) .aether-shell input, html:not(.dark) .aether-shell textarea, html:not(.dark) .aether-shell select { background: #fff; color: #202438; border-color: rgba(38,44,75,.13); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+
+/* Theme-aware contrast safeguards for controls and the calendar. */
+.dark .aether-shell main button:not([class*="bg-"]) { color: #e9eaf3; }
+.dark .aether-shell main button[class*="text-neutral-500"],
+.dark .aether-shell main button[class*="text-neutral-400"] { color: #c0c4d4 !important; }
+.dark .aether-shell main button[class*="bg-neutral-900"] { color: #fff !important; }
+.dark .aether-shell main button[class*="dark:bg-neutral-100"] { color: #171827 !important; }
+.dark .aether-shell main button[class*="dark:bg-white"] { color: #171827 !important; }
+
+html:not(.dark) .aether-shell { --aether-text: #202438; --aether-muted: #626a7d; }
+html:not(.dark) .aether-shell main .text-neutral-500,
+html:not(.dark) .aether-shell main .text-neutral-400 { color: #626a7d; }
+html:not(.dark) .aether-shell main button[class*="text-neutral-"] { color: #41495d; }
+html:not(.dark) .aether-shell main button[class*="bg-neutral-900"] { color: #fff !important; }
+html:not(.dark) .aether-shell main button[class*="border-neutral"] { border-color: #d7dbea; }
+
+.aether-calendar-day { min-width: 0; }
+.aether-calendar-day--outside { background: rgba(125, 135, 160, .07) !important; }
+.aether-calendar-day--outside .aether-calendar-date { color: #7c8498 !important; opacity: 1 !important; }
+.dark .aether-calendar-day--outside .aether-calendar-date { color: #a0a7ba !important; }
+.aether-calendar-date { font-variant-numeric: tabular-nums; }
+.aether-calendar-weekdays { color: #5e667a; }
+.dark .aether-calendar-weekdays { color: #b3b9ca; }
+.aether-calendar-toolbar button, .aether-calendar-modes button { min-height: 32px; }
+html:not(.dark) .aether-calendar-toolbar, html:not(.dark) .aether-calendar-modes { color: #343b50; }
+.dark .aether-calendar-toolbar, .dark .aether-calendar-modes { color: #e6e8f1; }
+.aether-profile-image { width: 64px; height: 64px; border-radius: 9999px; object-fit: cover; border: 2px solid rgba(139,124,255,.55); }
+
+/* Accessible accent system and final contrast guardrails. */
+:root[data-accent="aurora"] { --aether-accent: #9b8cff; --aether-accent-2: #5dd6d1; }
+:root[data-accent="ocean"] { --aether-accent: #38a9f5; --aether-accent-2: #2563eb; }
+:root[data-accent="ember"] { --aether-accent: #fb923c; --aether-accent-2: #e11d48; }
+:root[data-accent="forest"] { --aether-accent: #4ade80; --aether-accent-2: #0f9b82; }
+
+.aether-shell button:focus-visible,
+.aether-shell a:focus-visible,
+.aether-shell input:focus-visible,
+.aether-shell textarea:focus-visible,
+.aether-shell select:focus-visible {
+  outline: 2px solid var(--aether-accent) !important;
+  outline-offset: 3px;
+}
+.aether-shell button:disabled { cursor: not-allowed; opacity: .55; }
+.aether-shell aside button[class*="bg-neutral-900"],
+.dark .aether-shell aside button[class*="dark:bg-white"] {
+  background: linear-gradient(110deg, var(--aether-accent), var(--aether-accent-2)) !important;
+  color: #fff !important;
+}
+.aether-shell main button[class*="border-violet-500"] {
+  border-color: var(--aether-accent) !important;
+}
+.aether-shell input[type="checkbox"],
+.aether-shell input[type="radio"] { accent-color: var(--aether-accent); }
+
+.dark .aether-shell main,
+.dark .aether-shell aside,
+.dark .aether-shell header { color: #eef0f8; }
+.dark .aether-shell main .text-neutral-600,
+.dark .aether-shell main .text-neutral-700 { color: #d1d5e2; }
+.dark .aether-shell main .text-neutral-800 { color: #e5e7ef; }
+.dark .aether-shell main .text-neutral-900 { color: #f4f5fb; }
+.dark .aether-shell main button[class*="bg-neutral-100"],
+.dark .aether-shell main button[class*="dark:bg-neutral-100"],
+.dark .aether-shell main button[class*="dark:bg-white"] { color: #171827 !important; }
+.dark .aether-shell main input,
+.dark .aether-shell main textarea,
+.dark .aether-shell main select { color: #f4f5fb; }
+.dark .aether-shell main input::placeholder,
+.dark .aether-shell main textarea::placeholder { color: #9299ad; opacity: 1; }
+.dark .aether-shell .aether-calendar-date { color: #e8eaf3; }
+.dark .aether-shell .aether-calendar-day--outside .aether-calendar-date { color: #aeb5c8 !important; }
+.dark .aether-shell .aether-calendar-toolbar button,
+.dark .aether-shell .aether-calendar-modes button { color: #e4e7f0; }
+.dark .aether-shell .aether-calendar-modes button[class*="bg-white"] { color: #171827 !important; }
+
+html:not(.dark) .aether-shell main,
+html:not(.dark) .aether-shell aside,
+html:not(.dark) .aether-shell header { color: #252a3b; }
+html:not(.dark) .aether-shell main .text-neutral-600,
+html:not(.dark) .aether-shell main .text-neutral-700 { color: #454d62; }
+html:not(.dark) .aether-shell main .text-neutral-800,
+html:not(.dark) .aether-shell main .text-neutral-900 { color: #252a3b; }
+html:not(.dark) .aether-shell main button[class*="bg-neutral-900"] { color: #fff !important; }
+html:not(.dark) .aether-shell main button[class*="bg-white"] { color: #252a3b; }
+html:not(.dark) .aether-shell main input,
+html:not(.dark) .aether-shell main textarea,
+html:not(.dark) .aether-shell main select { color: #252a3b; }
+html:not(.dark) .aether-shell main input::placeholder,
+html:not(.dark) .aether-shell main textarea::placeholder { color: #70788c; opacity: 1; }
+html:not(.dark) .aether-shell .aether-calendar-date { color: #3d465b; }
+html:not(.dark) .aether-shell .aether-calendar-toolbar button,
+html:not(.dark) .aether-shell .aether-calendar-modes button { color: #41495d; }
+
+@media (max-width: 640px) {
+  .aether-shell main { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .aether-calendar-day { min-height: 76px; padding: 5px; }
+  .aether-calendar-day .text-\[10px\] { font-size: 9px; }
+}

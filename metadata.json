@@ -1,0 +1,7 @@
+{
+  "name": "Aether Life OS",
+  "description": "A comprehensive Personal Life OS for daily productivity, tasks, projects, habits, goals, focus sessions, and weekly reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
